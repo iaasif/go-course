@@ -2,7 +2,6 @@ package routes
 
 import (
 	"app/models"
-	"fmt"
 	"net/http"
 	"strconv"
 
@@ -46,7 +45,6 @@ func createEvent(context *gin.Context) {
 
 	userId := context.GetInt64("userId")
 	event.UserID = userId
-	fmt.Println("useriddd", userId)
 	err = event.Save()
 
 	if err != nil {

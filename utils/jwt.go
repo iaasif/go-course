@@ -2,7 +2,6 @@ package utils
 
 import (
 	"errors"
-	"fmt"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -11,9 +10,6 @@ import (
 const secretKey = "supersecret"
 
 func GenerateToken(email string, userId int64) (string, error) {
-
-	fmt.Println("Generating token for userId:", userId)
-
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"email":  email,
 		"userId": userId,
